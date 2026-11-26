@@ -1,581 +1,444 @@
-# \# OpenSky Flight Data Pipeline (Internship Weeks 1–2)
+OpenSky Flight Data Pipeline
 
-#
+An end-to-end data engineering project built around the OpenSky Network REST API. This project covers data extraction, transformation, warehouse development, workflow orchestration, and Kafka-based streaming using Python, PostgreSQL, Apache Airflow, and Docker.
 
-# An end-to-end data engineering project built around the OpenSky Network REST API.
+Internship Roadmap
 
-#
+Week
 
-# This project progresses from manual ELT foundations in Week 1 to an Airflow-orchestrated, Dockerized pipeline in Week 2. It intentionally stops before the Week 3 Kafka/streaming and BI-dashboard milestones.
+Focus
 
-#
+Status
 
-# \## Internship Roadmap Alignment
+Week 1
 
-#
+ELT foundations and data warehouse
 
-# \### Week 1 — ETL Foundations
+Completed
 
-#
+Week 2
 
-# \- Design PostgreSQL layers: `raw`, `staging`, and `warehouse`.
+Airflow orchestration and Docker
 
-# \- Fetch live aircraft state vectors from OpenSky's REST API.
+Completed
 
-# \- Store each original API response in PostgreSQL as JSONB.
+Week 3
 
-# \- Transform state-vector arrays into typed staging records.
+Kafka-based streaming pipeline
 
-# \- Validate coordinates and position timestamps; retain rejected rows with a reason.
+Completed
 
-# \- Load a star-schema warehouse (`dim\_aircraft`, `dim\_date`, `fact\_flight\_position`).
+Later milestone
 
-# \- Run analytical SQL with CTEs, `LAG`, and `LEAD`.
+Power BI dashboard
 
-# \- Use Git feature branches and document setup/run steps.
+Pending
 
-#
+Architecture
 
-# \### Week 2 — Pipeline Orchestration
+The project supports two ingestion workflows that share the same PostgreSQL data warehouse.
 
-#
+1. Airflow-orchestrated ELT pipeline
 
-# \- Define an Airflow DAG with Python and PostgreSQL operators.
+OpenSky Network REST API
+          |
+          v
+    Python Extractor
+          |
+          v
+raw.opensky_api_response
+          |
+          v
+staging.opensky_states
+          |
+          v
+      Validation
+          |
+          v
+   Warehouse Tables
+    |       |       |
+    v       v       v
+ dim_    dim_    fact_flight_
+aircraft  date    position
 
-# \- Schedule hourly API ingestion and SQL transformation.
+Apache Airflow orchestrates the workflow:
 
-# \- Use PostgreSQL `ON CONFLICT` UPSERTs to make staging and warehouse loads re-runnable.
+Initialize database objects.
 
-# \- Run PostgreSQL and Airflow in Docker Compose.
+Extract OpenSky data and load raw responses.
 
-# \- Diagnose DAG imports, SQL mounts, service networking, and connection failures.
+Transform data into staging and warehouse tables.
 
-# \- Maintain a troubleshooting reference in `docs/troubleshooting.md`.
+The DAG is scheduled hourly.
 
-#
+2. Kafka streaming pipeline
 
-# \## Architecture
+       OpenSky Network REST API
+                  |
+                  v
+          Kafka Producer
+                  |
+                  v
+       Kafka: opensky-flight-data
+                  |
+                  v
+          Kafka Consumer
+                  |
+                  v
+       PostgreSQL Raw Layer
+                  |
+                  v
+          Staging Layer
+                  |
+                  v
+       Validation and Cleaning
+                  |
+                  v
+          Data Warehouse
 
-#
+The producer periodically fetches OpenSky aircraft state data and publishes the API response to Kafka.
 
-# ```text
+The consumer reads messages from Kafka, stores them in PostgreSQL, and invokes the existing transformation logic to populate staging and warehouse tables.
 
-# OpenSky Network REST API
+The producer and consumer run as independent Docker Compose services.
 
-# &#x20;       |
+Technologies Used
 
-# &#x20;       v
+Python — API extraction, data processing, Kafka producer and consumer.
 
-# Python requests extractor
+PostgreSQL 16 — raw data storage, staging, and warehouse.
 
-# &#x20;       |
+Apache Kafka 3.9.1 — message broker using KRaft mode.
 
-# &#x20;       v
+Apache Airflow 2.10.5 — workflow orchestration.
 
-# raw.opensky\_api\_response  (full JSONB response; one row per API request)
+Docker Compose — containerized application services.
 
-# &#x20;       |
+SQL — validation, transformations, UPSERTs, and analytical queries.
 
-# &#x20;       v
+Git and GitHub — version control.
 
-# staging.opensky\_states    (typed state vectors + validation flags)
+Repository Structure
 
-# &#x20;       |
+flight-pipeline/
+|
+|-- dags/
+|   |-- opensky_elt_dag.py
+|
+|-- src/
+|   |-- config.py
+|   |-- opensky_client.py
+|   |-- load_raw.py
+|   |-- transform.py
+|   |-- kafka_producer.py
+|   |-- kafka_consumer.py
+|
+|-- sql/
+|   |-- 00_init.sql
+|   |-- 02_raw.sql
+|   |-- 05_transform.sql
+|   |-- 06_analytics.sql
+|
+|-- scripts/
+|   |-- init-databases.sh
+|
+|-- docs/
+|   |-- evidence/
+|   |-- troubleshooting.md
+|
+|-- Dockerfile
+|-- docker-compose.yml
+|-- requirements.txt
+|-- .env.example
+|-- README.md
 
-# &#x20;       +-----------------------+
+Week 1 — ELT Foundations
 
-# &#x20;       |                       |
+The first stage established the data engineering foundations.
 
-# &#x20;       v                       v
+Implemented
 
-# warehouse.dim\_aircraft   warehouse.dim\_date
+Designed PostgreSQL schemas: raw, staging, and warehouse.
 
-# &#x20;       \\                       /
+Retrieved aircraft state vectors from the OpenSky REST API.
 
-# &#x20;        \\                     /
+Stored original API responses in PostgreSQL using JSONB.
 
-# &#x20;         v                   v
+Converted state-vector arrays into typed staging records.
 
-# &#x20;         warehouse.fact\_flight\_position
+Validated coordinates and position timestamps.
 
-# ```
+Retained rejected records with validation flags and rejection reasons.
 
-#
+Created a warehouse star schema:
 
-# Airflow orchestrates initialization → API extraction/raw load → staging and warehouse transformation.
+warehouse.dim_aircraft
 
-#
+warehouse.dim_date
 
-# PostgreSQL is shared by the Airflow metadata database and the project database in the local Docker Compose environment.
+warehouse.fact_flight_position
 
-#
+Implemented analytical SQL queries using CTEs, LAG, and LEAD.
 
-# \## Repository Structure
+Used UPSERT operations to support repeatable transformations.
 
-#
+Data quality
 
-# ```text
+Records with missing or invalid coordinates or missing position timestamps remain in staging with is_valid = false and a rejection reason. Only valid records are loaded into the warehouse.
 
-# dags/
+Week 2 — Airflow Orchestration
 
-# &#x20; opensky\_elt\_dag.py        # Week 2 Airflow DAG
+The second stage automated the original ELT workflow.
 
-# src/
+Implemented
 
-# &#x20; config.py                 # Environment configuration
+Created an Apache Airflow DAG named opensky_flight_elt.
 
-# &#x20; opensky\_client.py         # OpenSky REST API client
+Configured the DAG for hourly execution.
 
-# &#x20; load\_raw.py               # Week 1 manual/API raw ingestion
+Implemented three tasks:
 
-# &#x20; transform.py              # Week 1 manual SQL transformation
+initialize_database_objects
 
-# sql/
+extract_load_raw
 
-# &#x20; 00\_init.sql               # Idempotent schema/table creation
+transform_to_warehouse
 
-# &#x20; 05\_transform.sql          # Staging + warehouse transformation and UPSERTs
+Containerized PostgreSQL and Airflow using Docker Compose.
 
-# &#x20; 06\_analytics.sql          # CTE, LAG, LEAD and data-quality queries
+Configured service networking and PostgreSQL connections.
 
-# scripts/
+Verified successful DAG execution and warehouse loading.
 
-# &#x20; init-databases.sh         # Creates project and Airflow databases/roles
+Documented troubleshooting procedures.
 
-# docs/
+Running Airflow
 
-# &#x20; evidence/
+Open the Airflow web interface:
 
-# &#x20;   airflow-success.png     # Airflow DAG execution evidence
+http://localhost:8080
 
-# &#x20;   postgres-warehouse-results.png  # PostgreSQL warehouse query evidence
+Unpause opensky_flight_elt and trigger a run if required.
 
-# &#x20; troubleshooting.md        # Week 2 diagnostics and issue log
+All three tasks should complete successfully.
 
-# Dockerfile
+Week 3 — Kafka Streaming
 
-# docker-compose.yml
+The third stage introduced a streaming architecture alongside the existing Airflow pipeline.
 
-# .env.example
+Implemented
 
-# requirements.txt
+Kafka broker
 
-# README.md
+Added Apache Kafka 3.9.1.
 
-# ```
+Configured Kafka in KRaft mode without ZooKeeper.
 
-#
+Created the opensky-flight-data topic.
 
-# \## Prerequisites
+Configured internal Docker networking.
 
-#
+Producer
 
-# \- Git and GitHub account
+Implemented src/kafka_producer.py.
 
-# \- Docker Desktop with Compose (Windows: WSL2 backend recommended)
+Fetches aircraft state data from OpenSky.
 
-# \- Python 3.10+ for the optional manual Week 1 run
+Publishes API responses to Kafka.
 
-# \- PostgreSQL client / DBeaver (optional, for inspecting tables)
+Uses a configurable polling interval, defaulting to 60 seconds.
 
-# \- OpenSky account and OAuth client credentials if required for your API access
+Consumer
 
-#
+Implemented src/kafka_consumer.py.
 
-# \## Configuration
+Subscribes to opensky-flight-data.
 
-#
+Reads and deserializes Kafka messages.
 
-# Copy `.env.example` to `.env`.
+Inserts messages into PostgreSQL.
 
-#
+Invokes the existing staging and warehouse transformation logic.
 
-# \*\*Windows PowerShell\*\*
+Commits Kafka offsets after successful processing.
 
-#
+PostgreSQL integration
 
-# ```powershell
+Added Kafka topic, partition, and offset metadata to the raw table.
 
-# Copy-Item .env.example .env
+Added a unique partial index on Kafka message identity:
+(kafka_topic, kafka_partition, kafka_offset).
 
-# ```
+Implemented duplicate-safe raw ingestion.
 
-#
+Reused the existing transformation logic instead of creating a separate warehouse pipeline.
 
-# \*\*macOS/Linux\*\*
+Docker Compose
 
-#
+The producer and consumer run as independent services alongside Kafka, PostgreSQL, and Airflow.
 
-# ```bash
+Verification
 
-# cp .env.example .env
+The following checks were completed successfully:
 
-# ```
+Kafka broker and topic availability.
 
-#
+Producer and consumer running independently.
 
-# Edit `.env` and set non-default development passwords. Add your OpenSky API client ID and secret.
+Continuous Kafka message ingestion.
 
-#
+Raw PostgreSQL record insertion.
 
-# OpenSky's REST API supports OAuth2 client credentials; anonymous requests may be available with reduced limits. Never commit `.env`, tokens, passwords, or private keys.
+Staging record creation and validation.
 
-#
+Warehouse fact record creation.
 
-# The default bounding box is a small region over Pakistan. Adjust it only within the provider's current API/credit limits. OpenSky response availability and access rules may change; consult the provider's current API documentation.
+Kafka message identity unique index.
 
-#
+Successful execution of the original Airflow DAG alongside Kafka.
 
-# \## Week 1 — Manual ETL Workflow
+The latest five inspected Kafka records had valid staging records and corresponding warehouse records.
 
-#
+Configuration
 
-# Start PostgreSQL only:
+Copy .env.example to .env.
 
-#
+Windows PowerShell
 
-# ```bash
+Copy-Item .env.example .env
 
-# docker compose up -d postgres
+macOS/Linux
 
-# ```
+cp .env.example .env
 
-#
+Edit .env and configure the required development passwords and OpenSky API credentials.
 
-# Create a local Python virtual environment and install dependencies:
+Never commit .env, API credentials, access tokens, passwords, or private keys.
 
-#
+The default bounding box covers a small region over Pakistan. Adjust it according to OpenSky's current API requirements and usage limits.
 
-# ```bash
+Running the Project
 
-# python -m venv .venv
+Prerequisites
 
-#
+Git
 
-# \# Windows
+Docker Desktop with Docker Compose
 
-# .venv\\Scripts\\activate
+WSL2 recommended for Windows
 
-#
+OpenSky account and API credentials, if required for your access level
 
-# \# macOS/Linux
+PostgreSQL client or DBeaver (optional)
 
-# source .venv/bin/activate
+Start the services
 
-#
+Ensure Docker Desktop is running and .env is configured.
 
-# pip install -r requirements.txt
+Build the application image:
 
-# ```
+docker compose build
 
-#
+Initialize the Airflow metadata database if this is a fresh installation:
 
-# Run the API extractor and store the raw JSON response:
+docker compose up airflow-init
 
-#
+Start the project services:
 
-# ```bash
+docker compose up -d
 
-# python -m src.load\_raw
+Check service status:
 
-# ```
+docker compose ps
 
-#
+Access Airflow
 
-# The command prints the generated `raw\_id`.
+Open:
 
-#
+http://localhost:8080
 
-# Transform that response into staging and warehouse tables:
+Inspect Kafka streaming logs
 
-#
+docker compose logs --tail=50 flight-producer
 
-# ```bash
+docker compose logs --tail=50 flight-consumer
 
-# python -m src.transform --raw-id 1
+Inspect PostgreSQL
 
-# ```
+docker compose exec postgres psql -P pager=off -U postgres -d flights_dw
 
-#
+Useful tables include:
 
-# Replace `1` with the actual `raw\_id` printed by extraction.
+raw.opensky_api_response
 
-#
+staging.opensky_states
 
-# Inspect the `raw`, `staging`, and `warehouse` schemas in DBeaver.
+warehouse.dim_aircraft
 
-#
+warehouse.dim_date
 
-# Run `sql/06\_analytics.sql` to review CTE, `LAG`, `LEAD`, and quality-check examples.
+warehouse.fact_flight_position
 
-#
+To stop the services without deleting persistent database or Kafka data:
 
-# \## Week 2 — Dockerized Airflow Workflow
+docker compose down
 
-#
+Data Model and Idempotency
 
-# Ensure `.env` exists and Docker Desktop is running.
+Raw layer: Preserves original API responses as JSONB. Kafka-ingested records additionally store topic, partition, and offset.
 
-#
+Kafka deduplication: A unique partial index prevents duplicate Kafka message identities from being inserted into the raw table.
 
-# Build the Airflow image and initialize the Airflow metadata database:
+Staging layer: Uses (icao24, time_position) as its business key and supports repeatable UPSERT operations.
 
-#
+Aircraft dimension: Uses icao24 as a unique natural key.
 
-# ```bash
+Date dimension: Uses a unique date_key in YYYYMMDD format.
 
-# docker compose build
+Fact table: Uses (aircraft_key, position_ts) as its unique business key.
 
-# docker compose up airflow-init
+Kafka offsets are committed after successful database processing. The raw Kafka message identity and transformation UPSERTs support safe reprocessing.
 
-# ```
+The raw table intentionally retains API extraction history.
 
-#
+Evidence
 
-# Start Airflow:
+Screenshots documenting successful execution are maintained in docs/evidence/.
 
-#
+Existing evidence:
 
-# ```bash
+airflow-success.png — successful Airflow DAG execution.
 
-# docker compose up -d airflow-webserver airflow-scheduler
+postgres-warehouse-results.png — PostgreSQL warehouse query results.
 
-# ```
+Week 3 Kafka and streaming evidence will be added as part of the project documentation.
 
-#
+Troubleshooting
 
-# Open `http://localhost:8080`.
+Refer to docs/troubleshooting.md for diagnostic commands and documented issues encountered during development.
 
-#
+Future Work
 
-# Default local development login is `admin` / `admin` unless changed in `.env`.
+Power BI Dashboard — Pending
 
-#
+The next planned milestone is a Power BI dashboard connected to the PostgreSQL warehouse.
 
-# Unpause `opensky\_flight\_elt` and trigger it. The DAG is scheduled hourly.
+Potential dashboard features include:
 
-#
+Total flight observations.
 
-# Confirm all three tasks succeed:
+Aircraft activity.
 
-#
+Flight speed and altitude analysis.
 
-# \- `initialize\_database\_objects`
+Geographic distribution of aircraft.
 
-# \- `extract\_load\_raw`
+Historical flight activity and trends.
 
-# \- `transform\_to\_warehouse`
+This dashboard has not yet been implemented.
 
-#
+Data Source
 
-# Inspect the PostgreSQL tables using DBeaver or the diagnostic commands in the troubleshooting guide.
+OpenSky Network
 
-#
-
-# \## Week 2 — Local Execution Results
-
-#
-
-# The Dockerized pipeline was successfully initialized and executed locally.
-
-#
-
-# \### Airflow Execution
-
-#
-
-# \- Airflow version: 2.10.5
-
-# \- DAG: `opensky\_flight\_elt`
-
-# \- DAG tasks: 3
-
-# \- Successful DAG runs observed: 2
-
-# \- Task statuses: all three tasks completed successfully.
-
-#
-
-# \### PostgreSQL Verification
-
-#
-
-# The following records were observed after pipeline execution:
-
-#
-
-# | Schema | Table | Observed rows |
-
-# |---|---|---:|
-
-# | `raw` | `opensky\_api\_response` | 2 |
-
-# | `staging` | `opensky\_states` | 2 |
-
-# | `warehouse` | `dim\_aircraft` | 1 |
-
-# | `warehouse` | `fact\_flight\_position` | 2 |
-
-# | `warehouse` | `dim\_date` | 1 |
-
-#
-
-# The warehouse fact table contained two flight-position observations associated with one aircraft dimension record.
-
-#
-
-# The observed position records included timestamps, longitude, latitude, altitude, velocity, true track, vertical rate, and on-ground status.
-
-#
-
-# These are local test results from the development environment, not a guarantee of future API response volume.
-
-#
-
-# \### Evidence Screenshots
-
-#
-
-# \*\*Airflow DAG execution\*\*
-
-#
-
-# !\[Airflow DAG successful execution](docs/evidence/airflow-success.png)
-
-#
-
-# \*\*PostgreSQL warehouse records\*\*
-
-#
-
-# !\[PostgreSQL warehouse query results](docs/evidence/postgres-warehouse-results.png)
-
-#
-
-# \## Database Connections
-
-#
-
-# \### From Your Host Machine / DBeaver
-
-#
-
-# \- Host: `localhost`
-
-# \- Port: `5432`
-
-# \- Database: `flights\_dw`
-
-# \- User: value of `POSTGRES\_USER` in `.env`
-
-# \- Password: value of `POSTGRES\_PASSWORD` in `.env`
-
-#
-
-# \### From Airflow Containers
-
-#
-
-# \- Host: `postgres` (Docker service name, not `localhost`)
-
-# \- Port: `5432`
-
-# \- Database: `flights\_dw`
-
-# \- Airflow connection ID: `flights\_postgres` (created from `AIRFLOW\_CONN\_FLIGHTS\_POSTGRES`)
-
-#
-
-# \## Data Model and Idempotency
-
-#
-
-# \- \*\*Raw layer:\*\* preserves every API response as JSONB. A new extraction intentionally creates a new raw audit record.
-
-# \- \*\*Staging layer:\*\* unique partial index on `(icao24, time\_position)`; the UPSERT updates an existing observation when the same aircraft/time key is encountered again.
-
-# \- \*\*Warehouse aircraft dimension:\*\* natural key `icao24`, protected by a unique constraint.
-
-# \- \*\*Warehouse date dimension:\*\* `date\_key` (`YYYYMMDD`) is unique; repeated dates are ignored.
-
-# \- \*\*Warehouse fact:\*\* unique `(aircraft\_key, position\_ts)` and `ON CONFLICT DO UPDATE`.
-
-#
-
-# Records with missing/out-of-range coordinates or missing position timestamps remain in staging with `is\_valid = false` and a `reject\_reason`; only valid rows enter the warehouse.
-
-#
-
-# The raw table grows with every API call by design. Idempotency applies to staging and warehouse business records, not to the raw audit log.
-
-#
-
-# \## Troubleshooting
-
-#
-
-# See `docs/troubleshooting.md` for CLI diagnostics and a troubleshooting log.
-
-#
-
-# Record only errors you actually reproduce and fix.
-
-#
-
-# \## Git Workflow
-
-#
-
-# Example feature-branch workflow:
-
-#
-
-# ```bash
-
-# git switch -c feature/week1-opensky-etl
-
-# git add .
-
-# git commit -m "Build OpenSky API ETL foundations"
-
-# git push -u origin feature/week1-opensky-etl
-
-#
-
-# git switch -c feature/week2-airflow-orchestration
-
-# git add .
-
-# git commit -m "Orchestrate OpenSky ELT with Airflow and Docker"
-
-# git push -u origin feature/week2-airflow-orchestration
-
-# ```
-
-#
-
-# Open pull requests on GitHub, review the changes, then merge them into `main`.
-
-#
-
-# For the exact steps to update your existing repository safely, see `docs/github\_upload.md`.
-
-#
-
-# \## Data Source
-
-#
-
-# OpenSky Network: https://opensky-network.org/
-
-#
-
-# Respect OpenSky's current terms, API documentation, authentication requirements, and rate/credit limits.
-
-#
-
-# The configured 4° × 4° bounding box covers 16 square degrees; the current API documentation lists this area band as a one-credit `/states/all` request.
-
-#
-
-# Never commit API credentials.
+Respect OpenSky's current terms, API documentation, authentication requirements, and rate or credit limits.
