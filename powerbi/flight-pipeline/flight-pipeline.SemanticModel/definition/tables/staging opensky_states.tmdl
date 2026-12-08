@@ -1,0 +1,226 @@
+table 'staging opensky_states'
+	lineageTag: 98d3b907-1e11-41e1-8045-c1200b660bed
+
+	measure 'Staging Records' =
+			
+			FORMAT(
+			    COUNTROWS('staging opensky_states'),
+			    "#,##0"
+			)
+		lineageTag: fb288b52-cdee-46db-a0bb-00e992c1dc76
+
+	column stg_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c4400551-0c3f-41f9-86e2-7532190801c6
+		summarizeBy: sum
+		sourceColumn: stg_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8280b6e9-6384-43d7-bbfa-0f4c000ec1b9
+		summarizeBy: sum
+		sourceColumn: raw_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column icao24
+		dataType: string
+		lineageTag: 2b2c7986-014c-4a9b-9c1e-5ae16c3421e2
+		summarizeBy: none
+		sourceColumn: icao24
+
+		annotation SummarizationSetBy = Automatic
+
+	column callsign
+		dataType: string
+		lineageTag: c0a0ecce-5743-4161-8fe7-0e3885116101
+		summarizeBy: none
+		sourceColumn: callsign
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_country
+		dataType: string
+		lineageTag: 9072fc9b-8768-4c2b-8a2e-4af50a657376
+		summarizeBy: none
+		sourceColumn: origin_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_position
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f42cf089-51db-41e9-b94d-9d7d0884823f
+		summarizeBy: none
+		sourceColumn: time_position
+
+		variation Variation
+			isDefault
+			relationship: 49145f80-ac64-4965-bf88-dda76e819416
+			defaultHierarchy: LocalDateTable_d7083208-855c-4807-9f20-eca33d083a05.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_contact
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2dbc44f5-745d-4774-aac4-ace17995960e
+		summarizeBy: none
+		sourceColumn: last_contact
+
+		variation Variation
+			isDefault
+			relationship: bbcebfc2-0dea-4e32-8c53-c17cb2f8d360
+			defaultHierarchy: LocalDateTable_dc3d97d5-fdec-4221-8173-69ceb69ccb50.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		lineageTag: 11fe2dbe-5f2e-4ecc-a4a7-9a5d6510f436
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latitude
+		dataType: double
+		lineageTag: dd8437dc-4b86-4bb7-9465-50074a5580ed
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column baro_altitude
+		dataType: double
+		lineageTag: 86723184-d7c7-4f3b-b1c3-6667626c61c1
+		summarizeBy: sum
+		sourceColumn: baro_altitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geo_altitude
+		dataType: double
+		lineageTag: 4880b5a1-18a9-4ce4-b1c9-34c6d043febb
+		summarizeBy: sum
+		sourceColumn: geo_altitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column velocity
+		dataType: double
+		lineageTag: ed362b88-510f-4904-a8b3-1dcecc715121
+		summarizeBy: sum
+		sourceColumn: velocity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column true_track
+		dataType: double
+		lineageTag: bdad4d59-97ed-4001-a717-b479026f18c5
+		summarizeBy: sum
+		sourceColumn: true_track
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vertical_rate
+		dataType: double
+		lineageTag: 81c1062c-2cb6-49d3-ac22-cb33751a6d93
+		summarizeBy: sum
+		sourceColumn: vertical_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_ground
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8e245cc9-26e3-4c7c-ac82-cee0d7bde2ea
+		summarizeBy: none
+		sourceColumn: on_ground
+
+		annotation SummarizationSetBy = Automatic
+
+	column squawk
+		dataType: string
+		lineageTag: d2408d2b-115a-4580-b97d-b174147b446a
+		summarizeBy: none
+		sourceColumn: squawk
+
+		annotation SummarizationSetBy = Automatic
+
+	column spi
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 836bcdbd-3034-40dd-94b1-bd31b9f9fd81
+		summarizeBy: none
+		sourceColumn: spi
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_source
+		dataType: int64
+		formatString: 0
+		lineageTag: 93a8e47e-e506-4d92-997d-0c61b4c629af
+		summarizeBy: sum
+		sourceColumn: position_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47a902f0-6e91-462d-92e6-8b75e6d05b22
+		summarizeBy: none
+		sourceColumn: is_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column reject_reason
+		dataType: string
+		lineageTag: 12b5b14d-c082-4d4e-8e22-f51e8ea299bf
+		summarizeBy: none
+		sourceColumn: reject_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63709ec5-215c-4645-a3a5-a47396986fbc
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: 85da1a22-9e85-4e11-8166-d22f5ec49c32
+			defaultHierarchy: LocalDateTable_1f2b7ea3-95d8-42ca-bddf-ff74e7739453.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'staging opensky_states' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flights_dw"),
+				    staging_opensky_states = Source{[Schema="staging",Item="opensky_states"]}[Data]
+				in
+				    staging_opensky_states
+

@@ -1,0 +1,103 @@
+table 'raw opensky_api_response'
+	lineageTag: 82ac8f55-edd3-480c-a456-d9e3978d41b3
+
+	measure 'Raw Records' =
+			
+			FORMAT(
+			    COUNTROWS('raw opensky_api_response'),
+			    "#,##0"
+			)
+		lineageTag: 7c7e1905-fa26-493e-9f00-b4c7a4d11e94
+
+	column raw_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5db51604-15e8-49b5-9472-dac0ebff9181
+		summarizeBy: sum
+		sourceColumn: raw_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingested_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 15897d0c-c849-4a5b-940c-c5a54d0ae657
+		summarizeBy: none
+		sourceColumn: ingested_at
+
+		variation Variation
+			isDefault
+			relationship: eca3796a-ec9e-404d-99a5-eab07b1304a3
+			defaultHierarchy: LocalDateTable_b9b7d168-1bc2-4db6-b9d1-f82149968352.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column api_time
+		dataType: int64
+		formatString: 0
+		lineageTag: dbad6436-6801-46cf-915c-3fabb2076da3
+		summarizeBy: sum
+		sourceColumn: api_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_params
+		dataType: string
+		lineageTag: bce5b4f7-5766-4bfe-b18a-dfa4580e9505
+		summarizeBy: none
+		sourceColumn: request_params
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bd510ee-d5f9-457f-a3a9-f60c73be279b
+		summarizeBy: sum
+		sourceColumn: state_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload
+		dataType: string
+		lineageTag: 7d1e1a33-97cf-4b5e-82b5-a4cba16ee811
+		summarizeBy: none
+		sourceColumn: payload
+
+		annotation SummarizationSetBy = Automatic
+
+	column kafka_topic
+		dataType: string
+		lineageTag: 18349159-48ed-463b-b5c3-41529276c36b
+		summarizeBy: none
+		sourceColumn: kafka_topic
+
+		annotation SummarizationSetBy = Automatic
+
+	column kafka_partition
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fc0a375-3b6a-4af5-afde-d85ea0a55584
+		summarizeBy: sum
+		sourceColumn: kafka_partition
+
+		annotation SummarizationSetBy = Automatic
+
+	column kafka_offset
+		dataType: int64
+		formatString: 0
+		lineageTag: f8ee36b9-7085-48d6-a1fe-ee984524dd94
+		summarizeBy: sum
+		sourceColumn: kafka_offset
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'raw opensky_api_response' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flights_dw"),
+				    raw_opensky_api_response = Source{[Schema="raw",Item="opensky_api_response"]}[Data]
+				in
+				    raw_opensky_api_response
+

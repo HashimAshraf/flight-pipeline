@@ -1,0 +1,222 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "314a7c0a7ebdd7c71cf1",
+  "position": {
+    "x": 24,
+    "y": 554,
+    "z": 4,
+    "height": 290,
+    "width": 1240,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "icao24"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.icao24",
+              "nativeQueryRef": "icao24",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Speed (km/h)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Speed (km/h)",
+              "nativeQueryRef": "Average Speed (km/h)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Altitude (m)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Altitude (m)",
+              "nativeQueryRef": "Average Altitude (m)"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Total Positions"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Total Positions",
+              "nativeQueryRef": "Total Positions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aircraft Speed vs Altitude'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average speed (km/h)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average barometric altitude (m)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5ce7a1077a769de262a9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Speed (km/h)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4b0b7dfba2b7319825f2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Altitude (m)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "395043f91f04d60673d4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "icao24"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

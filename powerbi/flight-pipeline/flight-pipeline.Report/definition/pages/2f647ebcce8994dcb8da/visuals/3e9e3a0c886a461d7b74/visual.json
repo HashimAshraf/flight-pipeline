@@ -1,0 +1,247 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3e9e3a0c886a461d7b74",
+  "position": {
+    "x": 656,
+    "y": 856,
+    "z": 5,
+    "height": 212,
+    "width": 1240,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "icao24"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.icao24",
+              "nativeQueryRef": "icao24"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "callsign"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.callsign",
+              "nativeQueryRef": "callsign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "origin_country"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.origin_country",
+              "nativeQueryRef": "origin_country"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Speed (km/h)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Speed (km/h)",
+              "nativeQueryRef": "Average Speed (km/h)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Altitude (m)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Altitude (m)",
+              "nativeQueryRef": "Average Altitude (m)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "warehouse fact_flight_position"
+                        }
+                      },
+                      "Property": "vertical_rate"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(warehouse fact_flight_position.vertical_rate)",
+              "nativeQueryRef": "Average of vertical_rate",
+              "displayName": "Avg vertical rate (m/s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aircraft Performance Details'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4881e364361a0509e617",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "icao24"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0d232f588e7fae1e257a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "callsign"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "65792cb5599db34aca69",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "origin_country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e368a44985603af74c85",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Speed (km/h)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b5df7492623d2285096",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Altitude (m)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a5072000e6fb371d696c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "warehouse fact_flight_position"
+                  }
+                },
+                "Property": "vertical_rate"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+table 'warehouse dim_date'
+	lineageTag: 478a3ac3-7bdf-4f54-a05b-8e72ff569d5a
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c682a7a4-e3ed-40c0-adda-95346897d9c6
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4927f8ad-1508-42be-b17f-b89bade672da
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: ce611039-2747-46f5-838c-47e13fa6b692
+			defaultHierarchy: LocalDateTable_a5ce57a5-9b5c-4b59-8f24-73191af4ce09.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 597f1f2d-94d2-4891-a5e1-e4bc01d932c5
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: bb61e402-caf5-4549-aadb-1c829641c504
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 7961cd5b-c641-45ae-9281-1be4c4bcbc01
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 3adcc50a-5f64-4aee-93bd-3c1e96c3b254
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e2ac6cd5-8399-4f90-aa47-6ffa71fc2690
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flights_dw"),
+				    warehouse_dim_date = Source{[Schema="warehouse",Item="dim_date"]}[Data]
+				in
+				    warehouse_dim_date
+
+	annotation PBI_ResultType = Table
+

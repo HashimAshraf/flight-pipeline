@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1403.9870777027029,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.38305001469359,
+            "y": -21.844697959845234
+          },
+          "nodeIndex": "warehouse dim_aircraft",
+          "nodeLineageTag": "4b9c564c-dced-44f2-8bf1-076533e87dc5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -3.8595871802456259
+          },
+          "nodeIndex": "warehouse dim_date",
+          "nodeLineageTag": "478a3ac3-7bdf-4f54-a05b-8e72ff569d5a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318517,
+            "y": -27
+          },
+          "nodeIndex": "warehouse fact_flight_position",
+          "nodeLineageTag": "79a96570-d113-45d1-8d9b-65b5c9686e3a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.38305001469359,
+            "y": 25
+          },
+          "nodeIndex": "raw opensky_api_response",
+          "nodeLineageTag": "82ac8f55-edd3-480c-a456-d9e3978d41b3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3830500146937,
+            "y": 24
+          },
+          "nodeIndex": "staging opensky_states",
+          "nodeLineageTag": "98d3b907-1e11-41e1-8045-c1200b660bed",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1554.3830500146937,
+            "y": 111.5
+          },
+          "nodeIndex": "Pipeline Layers",
+          "nodeLineageTag": "6b3df146-a1f9-4b77-9651-06411ad8dff2",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 96.354166666666657,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

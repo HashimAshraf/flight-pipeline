@@ -1,0 +1,425 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "02bdb78bec2afcddac4f",
+  "position": {
+    "x": 1088,
+    "y": 774,
+    "z": 8,
+    "height": 294,
+    "width": 808,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "callsign"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.callsign",
+              "nativeQueryRef": "callsign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "icao24"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.icao24",
+              "nativeQueryRef": "icao24"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse dim_aircraft"
+                    }
+                  },
+                  "Property": "origin_country"
+                }
+              },
+              "queryRef": "warehouse dim_aircraft.origin_country",
+              "nativeQueryRef": "origin_country"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Speed (km/h)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Speed (km/h)",
+              "nativeQueryRef": "Average Speed (km/h)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse fact_flight_position"
+                    }
+                  },
+                  "Property": "Average Altitude (m)"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.Average Altitude (m)",
+              "nativeQueryRef": "Average Altitude (m)"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "warehouse fact_flight_position"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "position_ts"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.position_ts.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "position_ts Year"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "warehouse fact_flight_position"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "position_ts"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Quarter"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.position_ts.Variation.Date Hierarchy.Quarter",
+              "nativeQueryRef": "position_ts Quarter"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "warehouse fact_flight_position"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "position_ts"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.position_ts.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "position_ts Month"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "warehouse fact_flight_position"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "position_ts"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "warehouse fact_flight_position.position_ts.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "position_ts Day"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "warehouse fact_flight_position"
+                  }
+                },
+                "Property": "Average Altitude (m)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aircraft Position Details'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "316fc92c538c12915026",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "icao24"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4844c2413e26366de782",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "callsign"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1307ffbed51ed772b71e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse dim_aircraft"
+              }
+            },
+            "Property": "origin_country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9f2fe08b30881ccb4089",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Speed (km/h)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c35d1bd31add9dfce4d1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse fact_flight_position"
+              }
+            },
+            "Property": "Average Altitude (m)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "27aed26cfe1b2fdc9844",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "warehouse fact_flight_position"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "position_ts"
+                  }
+                },
+                "Hierarchy": "Date Hierarchy"
+              }
+            },
+            "Level": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "25bb5f1182d697835964",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "warehouse fact_flight_position"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "position_ts"
+                  }
+                },
+                "Hierarchy": "Date Hierarchy"
+              }
+            },
+            "Level": "Quarter"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dfbd7755044cb5ef5ff7",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "warehouse fact_flight_position"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "position_ts"
+                  }
+                },
+                "Hierarchy": "Date Hierarchy"
+              }
+            },
+            "Level": "Month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c355bf93cdc0f5fb41d9",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "warehouse fact_flight_position"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "position_ts"
+                  }
+                },
+                "Hierarchy": "Date Hierarchy"
+              }
+            },
+            "Level": "Day"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

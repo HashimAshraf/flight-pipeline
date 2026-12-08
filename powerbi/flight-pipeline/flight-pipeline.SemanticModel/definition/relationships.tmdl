@@ -1,0 +1,57 @@
+relationship 425a77f9-e158-4c5e-9e1a-90a86e63aade
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'warehouse dim_aircraft'.first_seen_at
+	toColumn: LocalDateTable_69f4f4eb-eec6-46e3-a0ff-415dba623e13.Date
+
+relationship d7602dd1-7fc6-4a3f-bc24-c127c2b34a56
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'warehouse dim_aircraft'.last_seen_at
+	toColumn: LocalDateTable_c74065ef-0f32-4f05-8ce4-54e39408a622.Date
+
+relationship ce611039-2747-46f5-838c-47e13fa6b692
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'warehouse dim_date'.full_date
+	toColumn: LocalDateTable_a5ce57a5-9b5c-4b59-8f24-73191af4ce09.Date
+
+relationship 3a2491f8-2955-417d-9d25-9ec136808a27
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'warehouse fact_flight_position'.position_ts
+	toColumn: LocalDateTable_884656ca-8d6f-477d-be67-5a77213c1ecd.Date
+
+relationship 860eea93-3e3b-4bab-94f3-a9f40adfc3b8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'warehouse fact_flight_position'.loaded_at
+	toColumn: LocalDateTable_48f3ea1f-ddc7-4238-8ec6-3650fb4a5fe5.Date
+
+relationship 963f6df0-0c0e-4eb2-a2d2-4b276aa28ee4
+	fromColumn: 'warehouse fact_flight_position'.aircraft_key
+	toColumn: 'warehouse dim_aircraft'.aircraft_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 891a0149-9555-4af9-90d6-c79806aa7bac
+	fromColumn: 'warehouse fact_flight_position'.date_key
+	toColumn: 'warehouse dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship eca3796a-ec9e-404d-99a5-eab07b1304a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'raw opensky_api_response'.ingested_at
+	toColumn: LocalDateTable_b9b7d168-1bc2-4db6-b9d1-f82149968352.Date
+
+relationship 49145f80-ac64-4965-bf88-dda76e819416
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'staging opensky_states'.time_position
+	toColumn: LocalDateTable_d7083208-855c-4807-9f20-eca33d083a05.Date
+
+relationship bbcebfc2-0dea-4e32-8c53-c17cb2f8d360
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'staging opensky_states'.last_contact
+	toColumn: LocalDateTable_dc3d97d5-fdec-4221-8173-69ceb69ccb50.Date
+
+relationship 85da1a22-9e85-4e11-8166-d22f5ec49c32
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'staging opensky_states'.loaded_at
+	toColumn: LocalDateTable_1f2b7ea3-95d8-42ca-bddf-ff74e7739453.Date
+

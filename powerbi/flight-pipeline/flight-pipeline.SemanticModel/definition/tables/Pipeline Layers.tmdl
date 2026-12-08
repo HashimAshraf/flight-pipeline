@@ -1,0 +1,132 @@
+table 'Pipeline Layers'
+	lineageTag: 6b3df146-a1f9-4b77-9651-06411ad8dff2
+
+	measure 'Pipeline Record Count' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Pipeline Layers'[Layer]),
+			    "Raw", VALUE([Raw Records]),
+			    "Staging", VALUE([Staging Records]),
+			    "Warehouse", VALUE([Total Positions]),
+			    0
+			)
+		lineageTag: 67a79dbb-e007-40de-9b95-24785ac98d0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Kafka Records' =
+			
+			FORMAT(
+			    CALCULATE(
+			        COUNTROWS('raw opensky_api_response'),
+			        NOT(ISBLANK('raw opensky_api_response'[kafka_topic]))
+			    ),
+			    "#,##0"
+			)
+		lineageTag: 727ae810-c96c-4a8c-a78e-25165b0f7a35
+
+	measure 'Unique Kafka Messages' =
+			
+			FORMAT(
+			    CALCULATE(
+			        DISTINCTCOUNT('raw opensky_api_response'[kafka_offset]),
+			        NOT(ISBLANK('raw opensky_api_response'[kafka_offset]))
+			    ),
+			    "#,##0"
+			)
+		lineageTag: 77dcac7c-adf7-4899-b384-ad0d102cac00
+
+	measure 'Latest Kafka Offset' =
+			
+			FORMAT(
+			    CALCULATE(
+			        MAX('raw opensky_api_response'[kafka_offset]),
+			        NOT(ISBLANK('raw opensky_api_response'[kafka_offset]))
+			    ),
+			    "#,##0"
+			)
+		lineageTag: c2984f2e-8ac2-4034-a01a-4e320f952ef5
+
+	measure 'Coordinate Completeness (%)' =
+			
+			VAR TotalRecords =
+			    COUNTROWS('warehouse fact_flight_position')
+			VAR ValidRecords =
+			    CALCULATE(
+			        COUNTROWS('warehouse fact_flight_position'),
+			        'warehouse fact_flight_position'[latitude] <> BLANK(),
+			        'warehouse fact_flight_position'[longitude] <> BLANK()
+			    )
+			RETURN
+			    DIVIDE(ValidRecords, TotalRecords, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6f58e949-423b-404c-aeb2-dd9ea374ceb9
+
+	measure 'Callsign Completeness (%)' =
+			
+			VAR TotalRecords =
+			    COUNTROWS('warehouse fact_flight_position')
+			VAR ValidRecords =
+			    COUNTROWS(
+			        FILTER(
+			            'warehouse fact_flight_position',
+			            NOT(
+			                ISBLANK(
+			                    RELATED('warehouse dim_aircraft'[callsign])
+			                )
+			            )
+			        )
+			    )
+			RETURN
+			    DIVIDE(ValidRecords, TotalRecords, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 852d3fa7-227d-4cbf-b749-7298c9f8b872
+
+	measure 'Velocity Completeness (%)' =
+			
+			VAR TotalRecords =
+			    COUNTROWS('warehouse fact_flight_position')
+			VAR ValidRecords =
+			    CALCULATE(
+			        COUNTROWS('warehouse fact_flight_position'),
+			        NOT(ISBLANK('warehouse fact_flight_position'[velocity]))
+			    )
+			RETURN
+			    DIVIDE(ValidRecords, TotalRecords, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 413a0f04-837f-4346-8038-a1de2d3a8406
+
+	measure 'Latest Ingestion Time' =
+			
+			MAX('raw opensky_api_response'[ingested_at])
+		formatString: General Date
+		lineageTag: ecc55ad8-c377-4cd1-92e3-5ecfb8f52086
+
+	column Layer
+		dataType: string
+		lineageTag: 16b6d10e-aefa-479b-b839-6fc8b3542a0c
+		summarizeBy: none
+		sourceColumn: Layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Records
+		dataType: int64
+		formatString: 0
+		lineageTag: a78d0535-6b38-45ce-abb4-e99f26e732b8
+		summarizeBy: sum
+		sourceColumn: Records
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pipeline Layers' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCkosV9JRMlCK1YlWCi5JTM/MS4fzwxOLUjPyS4tTISKxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Layer = _t, Records = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Layer", type text}, {"Records", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

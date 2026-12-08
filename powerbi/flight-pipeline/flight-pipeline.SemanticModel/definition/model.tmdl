@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-PK
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["warehouse dim_aircraft","warehouse dim_date","warehouse fact_flight_position","raw opensky_api_response","staging opensky_states","Pipeline Layers"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'warehouse dim_aircraft'
+ref table DateTableTemplate_428e2396-e4b6-4583-b441-abeec4100fb7
+ref table LocalDateTable_69f4f4eb-eec6-46e3-a0ff-415dba623e13
+ref table LocalDateTable_c74065ef-0f32-4f05-8ce4-54e39408a622
+ref table 'warehouse dim_date'
+ref table LocalDateTable_a5ce57a5-9b5c-4b59-8f24-73191af4ce09
+ref table 'warehouse fact_flight_position'
+ref table LocalDateTable_884656ca-8d6f-477d-be67-5a77213c1ecd
+ref table LocalDateTable_48f3ea1f-ddc7-4238-8ec6-3650fb4a5fe5
+ref table 'raw opensky_api_response'
+ref table LocalDateTable_b9b7d168-1bc2-4db6-b9d1-f82149968352
+ref table 'staging opensky_states'
+ref table LocalDateTable_d7083208-855c-4807-9f20-eca33d083a05
+ref table LocalDateTable_dc3d97d5-fdec-4221-8173-69ceb69ccb50
+ref table LocalDateTable_1f2b7ea3-95d8-42ca-bddf-ff74e7739453
+ref table 'Pipeline Layers'
+
+ref cultureInfo en-US
+

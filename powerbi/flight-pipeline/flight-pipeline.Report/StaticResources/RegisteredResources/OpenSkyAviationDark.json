@@ -1,0 +1,165 @@
+{
+  "name": "OpenSky Aviation Dark",
+  "dataColors": [
+    "#29B6F6",
+    "#00C2A8",
+    "#F5B942",
+    "#94A3B8",
+    "#7DD3FC",
+    "#5EEAD4",
+    "#F97316",
+    "#EF4444"
+  ],
+  "background": "#17263B",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#29B6F6",
+  "good": "#00C2A8",
+  "neutral": "#F5B942",
+  "bad": "#EF4444",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "color": "#F1F5F9",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "title": {
+      "fontSize": 13,
+      "color": "#F1F5F9",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "header": {
+      "fontSize": 14,
+      "color": "#F1F5F9",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "label": {
+      "fontSize": 10,
+      "color": "#94A3B8",
+      "fontFace": "Segoe UI"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#17263B"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#26364D"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1220"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1220"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "values": [
+          {
+            "fontColorPrimary": "#F1F5F9",
+            "fontColorSecondary": "#F1F5F9",
+            "backColorPrimary": "#17263B",
+            "backColorSecondary": "#111C2E"
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": "#F1F5F9",
+            "backColor": "#111C2E"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "values": [
+          {
+            "fontColorPrimary": "#F1F5F9",
+            "fontColorSecondary": "#F1F5F9",
+            "backColorPrimary": "#17263B",
+            "backColorSecondary": "#111C2E"
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": "#F1F5F9",
+            "backColor": "#111C2E"
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#17263B"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

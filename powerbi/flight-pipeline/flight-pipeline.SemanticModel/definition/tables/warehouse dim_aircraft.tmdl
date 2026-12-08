@@ -1,0 +1,108 @@
+table 'warehouse dim_aircraft'
+	lineageTag: 4b9c564c-dced-44f2-8bf1-076533e87dc5
+
+	measure Measure
+		lineageTag: f9d1fa2f-7c24-4f76-9da0-1abd136d55e4
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Missing Callsigns' =
+			
+			FORMAT(
+			    COUNTROWS(
+			        FILTER(
+			            'warehouse fact_flight_position',
+			            ISBLANK(
+			                RELATED('warehouse dim_aircraft'[callsign])
+			            )
+			        )
+			    ),
+			    "#,##0"
+			)
+		lineageTag: b1ac04b9-50f9-4f4f-9512-13a444935b59
+
+	column aircraft_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 668bc08e-8fe4-4b57-9725-91526683ec1c
+		summarizeBy: none
+		sourceColumn: aircraft_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column icao24
+		dataType: string
+		lineageTag: 128cc0b7-b288-4517-affa-979deace0ece
+		summarizeBy: none
+		sourceColumn: icao24
+
+		annotation SummarizationSetBy = Automatic
+
+	column callsign
+		dataType: string
+		lineageTag: a914d012-7a16-4a26-8659-a42f9f6f7768
+		summarizeBy: none
+		sourceColumn: callsign
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_country
+		dataType: string
+		lineageTag: 8ab954fa-ef8e-40f9-bcce-efaf8af6359b
+		summarizeBy: none
+		sourceColumn: origin_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c3fa5617-2d69-427a-9ab7-6bb9a66ce8c0
+		summarizeBy: none
+		sourceColumn: first_seen_at
+
+		variation Variation
+			isDefault
+			relationship: 425a77f9-e158-4c5e-9e1a-90a86e63aade
+			defaultHierarchy: LocalDateTable_69f4f4eb-eec6-46e3-a0ff-415dba623e13.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_seen_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f1ca2877-e252-451b-9323-c39fad6d679f
+		summarizeBy: none
+		sourceColumn: last_seen_at
+
+		variation Variation
+			isDefault
+			relationship: d7602dd1-7fc6-4a3f-bc24-c127c2b34a56
+			defaultHierarchy: LocalDateTable_c74065ef-0f32-4f05-8ce4-54e39408a622.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vertical Movement' =
+			
+			SWITCH(
+			    TRUE(),
+			    'warehouse fact_flight_position'[vertical_rate] > 0, "Climbing",
+			    'warehouse fact_flight_position'[vertical_rate] < 0, "Descending",
+			    "Level"
+			)
+		lineageTag: 6140352b-7165-454f-bdfa-fe123064de00
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_aircraft' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flights_dw"),
+				    warehouse_dim_aircraft = Source{[Schema="warehouse",Item="dim_aircraft"]}[Data]
+				in
+				    warehouse_dim_aircraft
+
+	annotation PBI_ResultType = Table
+

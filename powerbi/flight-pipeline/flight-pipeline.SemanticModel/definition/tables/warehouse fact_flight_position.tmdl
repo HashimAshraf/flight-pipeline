@@ -1,0 +1,244 @@
+table 'warehouse fact_flight_position'
+	lineageTag: 79a96570-d113-45d1-8d9b-65b5c9686e3a
+
+	measure 'Total Positions' = ```
+			
+			FORMAT(
+			    COUNTROWS('warehouse fact_flight_position'),
+			    "#,##0"
+			)
+			
+			```
+		lineageTag: c7aed0f2-d8b2-4b1e-9491-8db9df0269ac
+
+	measure 'Unique Aircraft' = ```
+			
+			DISTINCTCOUNT(
+			    'warehouse fact_flight_position'[aircraft_key]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 039dedb6-f1cd-472b-94f0-c6a6805d100f
+
+	measure 'Average Speed (km/h)' = ```
+			
+			AVERAGE(
+			    'warehouse fact_flight_position'[velocity]
+			) * 3.6
+			
+			```
+		lineageTag: 11797890-5690-4114-9cbf-274c58a5485b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Altitude (m)' = ```
+			
+			AVERAGE(
+			    'warehouse fact_flight_position'[baro_altitude]
+			)
+			
+			```
+		lineageTag: d5363e12-e8b9-4f5c-a6cd-7897c89111b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Missing Barometric Altitude' =
+			
+			FORMAT(
+			    COUNTROWS(
+			        FILTER(
+			            'warehouse fact_flight_position',
+			            ISBLANK('warehouse fact_flight_position'[baro_altitude])
+			        )
+			    ),
+			    "#,##0"
+			)
+		lineageTag: 7537db5f-5f11-4948-9c77-99fdf574870f
+
+	measure 'Missing Geographic Altitude' =
+			
+			FORMAT(
+			    COUNTROWS(
+			        FILTER(
+			            'warehouse fact_flight_position',
+			            ISBLANK('warehouse fact_flight_position'[geo_altitude])
+			        )
+			    ),
+			    "#,##0"
+			)
+		lineageTag: b65b65ba-4ad8-4205-81cc-a1901068817c
+
+	measure 'Missing Coordinates' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS('warehouse fact_flight_position'),
+			        'warehouse fact_flight_position'[latitude] = BLANK()
+			            || 'warehouse fact_flight_position'[longitude] = BLANK()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: ecef8e7e-cdc2-408c-bbc5-519fb04c2c2f
+
+	column position_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f10ed74b-2f38-4ecd-9cfa-ae6f1a49395c
+		summarizeBy: sum
+		sourceColumn: position_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column aircraft_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5af957db-52ce-4569-a0ee-21c7df993bc6
+		summarizeBy: none
+		sourceColumn: aircraft_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00df4252-b6e4-412d-9e4b-57a00fc41946
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd193d65-2f50-4a1e-9205-bc92518ad013
+		summarizeBy: none
+		sourceColumn: position_ts
+
+		variation Variation
+			isDefault
+			relationship: 3a2491f8-2955-417d-9d25-9ec136808a27
+			defaultHierarchy: LocalDateTable_884656ca-8d6f-477d-be67-5a77213c1ecd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		lineageTag: 6914cfba-a81c-43df-971e-5365244acdd1
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latitude
+		dataType: double
+		lineageTag: a1e28e16-5617-4aa8-8784-0aa9534df0e5
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column baro_altitude
+		dataType: double
+		lineageTag: 279b8b55-1562-4fdf-bee8-bf58da3bfaa9
+		summarizeBy: sum
+		sourceColumn: baro_altitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geo_altitude
+		dataType: double
+		lineageTag: 792d7f0c-fcd7-404c-b74e-1360997566f2
+		summarizeBy: sum
+		sourceColumn: geo_altitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column velocity
+		dataType: double
+		lineageTag: 1f72e0f6-d3f6-46bc-a41a-7408f7968c81
+		summarizeBy: sum
+		sourceColumn: velocity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column true_track
+		dataType: double
+		lineageTag: c36879c9-1447-4813-981e-858f52bec42d
+		summarizeBy: sum
+		sourceColumn: true_track
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vertical_rate
+		dataType: double
+		lineageTag: 976c216c-8542-48ed-9530-e3a39bf9a0c9
+		summarizeBy: sum
+		sourceColumn: vertical_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_ground
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73b2ae20-82e1-4f2b-a63d-fdb9d3771b4f
+		summarizeBy: none
+		sourceColumn: on_ground
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f4239bd-94c4-407c-bd2f-a7a7463bf899
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: 860eea93-3e3b-4bab-94f3-a9f40adfc3b8
+			defaultHierarchy: LocalDateTable_48f3ea1f-ddc7-4238-8ec6-3650fb4a5fe5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vertical Movement' =
+			
+			SWITCH(
+			    TRUE(),
+			    [vertical_rate] > 0, "Climbing",
+			    [vertical_rate] < 0, "Descending",
+			    "Level"
+			)
+		lineageTag: 5bdd4e53-6e10-4683-a754-c2fde375211b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse fact_flight_position' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flights_dw"),
+				    warehouse_fact_flight_position = Source{[Schema="warehouse",Item="fact_flight_position"]}[Data]
+				in
+				    warehouse_fact_flight_position
+
+	annotation PBI_ResultType = Table
+
