@@ -28,11 +28,11 @@ Kafka-based streaming pipeline
 
 Completed
 
-Later milestone
+Reporting milestone
 
 Power BI dashboard
 
-Pending
+Completed
 
 Architecture
 
@@ -401,41 +401,51 @@ Kafka offsets are committed after successful database processing. The raw Kafka 
 
 The raw table intentionally retains API extraction history.
 
+Power BI Dashboard
+
+The completed Power BI report connects to the PostgreSQL data warehouse and presents the collected OpenSky flight data across three report pages.
+
+Page 1 - Flight Operations Overview
+
+Provides an overview of flight position records, unique aircraft, average speed, average altitude, geographic distribution, activity over time, country breakdown, and aircraft details.
+
+Page 2 - Aircraft Performance Analysis
+
+Examines aircraft speed, altitude, vertical movement, country-level performance, and individual aircraft performance.
+
+Page 3 - Pipeline & Streaming Insights
+
+Presents raw, staging, and warehouse record counts, Kafka ingestion information, data quality indicators, and ingestion trends.
+
+The Power BI report file is maintained separately from this Git repository.
+
 Evidence
 
-Screenshots documenting successful execution are maintained in docs/evidence/.
+Screenshots documenting the implementation and successful execution are maintained in docs/evidence/.
 
-Existing evidence:
+Airflow and PostgreSQL evidence:
 
-airflow-success.png — successful Airflow DAG execution.
+- airflow-success.png - successful Airflow DAG execution.
+- postgres-warehouse-results.png - PostgreSQL warehouse query results.
 
-postgres-warehouse-results.png — PostgreSQL warehouse query results.
+Kafka streaming evidence:
 
-Week 3 Kafka and streaming evidence will be added as part of the project documentation.
+- kafka-services-running.png - Kafka and related services running.
+- kafka-warehouse-results.png - Kafka ingestion and warehouse results.
+
+Power BI dashboard evidence:
+
+- dashboard-overview.png - Flight Operations Overview.
+- dashboard-aircraft-performance.png - Aircraft Performance Analysis.
+- dashboard-pipeline-streaming.png - Pipeline & Streaming Insights.
 
 Troubleshooting
 
 Refer to docs/troubleshooting.md for diagnostic commands and documented issues encountered during development.
 
-Future Work
+Project Status
 
-Power BI Dashboard — Pending
-
-The next planned milestone is a Power BI dashboard connected to the PostgreSQL warehouse.
-
-Potential dashboard features include:
-
-Total flight observations.
-
-Aircraft activity.
-
-Flight speed and altitude analysis.
-
-Geographic distribution of aircraft.
-
-Historical flight activity and trends.
-
-This dashboard has not yet been implemented.
+The ELT foundations, Airflow orchestration, Kafka streaming pipeline, and Power BI dashboard milestones documented in this repository have been completed. Further enhancements can be added as project requirements evolve.
 
 Data Source
 
